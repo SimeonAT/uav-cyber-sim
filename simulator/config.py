@@ -73,17 +73,19 @@ class BasePort(IntEnum):
     #           As a result, we changed the GCS base port from 14555 to 5760 to avoid overlap
     #           with PX4's MAVLink port ranges.
     #
-    #           We got the idea to take this approach from the following resources:
-    #           https://discuss.px4.io/t/running-gazebo-simulation-with-more-than-10-drones/21690/2
-    #           https://discuss.px4.io/t/how-to-connect-to-multiple-vehicles-with-system-id-greater-than-9/26595/5
-    #           
-    #
     GCS = 5760  # Ground Control Station(UDP: LOGIC->GCS)
     RID_UP = 14556  # Remote ID (LOGIC->ORC)
     RID_DOWN = 14557  # Remote ID (ORC->LOGIC)
     RID_DATA = 14558  # Remote ID (PROXY->LOGIC) internal
 
     # PX4 PORTS
+    #
+    # UCI NOTE: We modified the PX4 source code to set the first PX4 instance to be given port 16000, and offset
+    #           of +1 is is added each time for each new PX4 instance.
+    #
+    #           https://discuss.px4.io/t/running-gazebo-simulation-with-more-than-10-drones/21690/2
+    #           https://discuss.px4.io/t/how-to-connect-to-multiple-vehicles-with-system-id-greater-than-9/26595/5
+    #
     PX4 = 16000         # PX4 offboard base port (UDP: PROXY -> PX4)
     PX4_QGC = 14550     # QGroundControl (UDP: QGC -> PX4)
 
